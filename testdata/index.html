@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>html-to-pdf Test Page</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* Extra inline-style-block rule to verify <style> tag parsing */
+    .inline-style-rule { color: #7c3aed; font-weight: bold; }
+  </style>
+</head>
+<body>
+
+  <!-- ── Header ──────────────────────────────────────────────── -->
+  <div class="page-header">
+    <img src="logo.png" alt="Logo">
+    <div>
+      <h1>html-to-pdf Test Report</h1>
+      <p>Generated: <span class="replaced-value">{{DATE}}</span> &nbsp;|&nbsp; Customer: <span class="replaced-value">{{CUSTOMER}}</span></p>
+    </div>
+  </div>
+  <img class="banner" src="banner.png" alt="">
+
+  <!-- ── Main content ────────────────────────────────────────── -->
+  <div class="content">
+
+    <!-- 1. Typography -->
+    <h2>1. Typography &amp; Inline Styles</h2>
+    <p>
+      This paragraph uses the base body style (12 pt, dark grey).
+      <span class="hl-blue">Blue bold via .hl-blue class.</span>
+      <span class="hl-green">Green bold via .hl-green class.</span>
+      <span class="hl-red">Red bold via .hl-red class.</span>
+      <span class="muted">Muted italic via .muted class.</span>
+      <span style="font-size: 9pt; color: #6b7280;">(9 pt inline style)</span>
+    </p>
+    <p class="inline-style-rule">This line is purple-bold via a &lt;style&gt; block rule (.inline-style-rule).</p>
+
+    <div class="info-box">
+      This is an <strong>info box</strong> — blue left border, light blue background, styled entirely through the external stylesheet.
+    </div>
+    <div class="warn-box">
+      This is a <strong>warning box</strong> — amber left border, light yellow background.
+    </div>
+
+    <hr>
+
+    <!-- 2. Headings -->
+    <h2>2. Heading Hierarchy</h2>
+    <h3>H3 — Section heading (14 pt, dark)</h3>
+    <p>Content beneath an H3 heading.</p>
+
+    <hr>
+
+    <!-- 3. Lists -->
+    <h2>3. Lists</h2>
+
+    <div class="two-col">
+      <div class="col">
+        <h3>Unordered</h3>
+        <ul>
+          <li>Alpha — first item</li>
+          <li>Beta — second item
+            <ul>
+              <li>Beta-One (nested)</li>
+              <li>Beta-Two (nested)</li>
+            </ul>
+          </li>
+          <li>Gamma — third item</li>
+        </ul>
+      </div>
+      <div class="col">
+        <h3>Ordered</h3>
+        <ol>
+          <li>Step one</li>
+          <li>Step two</li>
+          <li>Step three</li>
+        </ol>
+      </div>
+    </div>
+
+    <hr>
+
+    <!-- 4. Table -->
+    <h2>4. Table</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Renderer</th>
+          <th>Requires install</th>
+          <th>CSS fidelity</th>
+          <th>Images</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>1</td>
+          <td><code>chrome</code></td>
+          <td>System Chrome</td>
+          <td><span class="hl-green">Full</span></td>
+          <td>Local + remote</td>
+        </tr>
+        <tr>
+          <td>2</td>
+          <td><code>download</code></td>
+          <td>Auto-downloaded Chromium</td>
+          <td><span class="hl-green">Full</span></td>
+          <td>Local + remote</td>
+        </tr>
+        <tr>
+          <td>3</td>
+          <td><code>wkhtmltopdf</code></td>
+          <td>Auto-downloaded wkhtmltopdf</td>
+          <td><span class="hl-blue">Good</span></td>
+          <td>Local + remote</td>
+        </tr>
+        <tr>
+          <td>4</td>
+          <td><code>go</code></td>
+          <td>None</td>
+          <td><span class="hl-red">Basic</span></td>
+          <td>Local only</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <hr>
+
+    <!-- 5. Code blocks -->
+    <h2>5. Code</h2>
+    <p>Inline code looks like this: <code>html-to-pdf --renderer chrome --output result.pdf</code></p>
+    <pre><code>html-to-pdf \
+  --html-file   testdata/index.html \
+  --output      result.pdf \
+  --renderer    chrome \
+  --page-size   A4 \
+  --landscape   false \
+  --margin-top  0.6 \
+  --replace     "{{DATE}}=2026-04-09" \
+  --replace     "{{CUSTOMER}}=Acme Corp"</code></pre>
+
+    <hr>
+
+    <!-- 6. Images -->
+    <h2>6. Images</h2>
+    <p>The logo below is a local PNG file (<code>logo.png</code>) loaded from disk and embedded in the PDF.</p>
+    <p><img src="logo.png" alt="Logo" style="width:80px;height:80px;"></p>
+    <p>The orange–red gradient banner at the top is also a local PNG (<code>banner.png</code>).</p>
+
+    <hr>
+
+    <!-- 7. Replace placeholders -->
+    <h2>7. Token Replacement (<code>--replace</code>)</h2>
+    <p>
+      The placeholders <code>{{DATE}}</code> and <code>{{CUSTOMER}}</code> in the page header
+      are replaced at render time using the <code>--replace</code> flag.  Run the command below
+      to see them filled in:
+    </p>
+    <pre><code>html-to-pdf --html-file testdata/index.html \
+  --replace "{{DATE}}=2026-04-09" \
+  --replace "{{CUSTOMER}}=Acme Corp" \
+  --output  result.pdf</code></pre>
+    <p>Date value on this page: <span class="replaced-value">{{DATE}}</span></p>
+    <p>Customer value on this page: <span class="replaced-value">{{CUSTOMER}}</span></p>
+
+  </div><!-- /.content -->
+
+  <!-- ── Footer ──────────────────────────────────────────────── -->
+  <div class="page-footer">
+    html-to-pdf &mdash; test document &mdash; {{DATE}}
+  </div>
+
+</body>
+</html>
